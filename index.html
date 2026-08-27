@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>常州谷音网络科技有限公司 | 嵌入式系统与智能互联专家</title>
+    <meta name="description" content="常州谷音网络科技有限公司专注于嵌入式系统开发、工业物联网及智能硬件解决方案。">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        tech: {
+                            900: '#0f172a', // 深蓝底
+                            800: '#1e293b', // 次深底
+                            500: '#06b6d4', // 科技青 (主色)
+                            400: '#22d3ee', // 高亮
+                            accent: '#10b981' // 成功/辅助绿
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'Microsoft YaHei', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* 自定义滚动条 */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0f172a; }
+        ::-webkit-scrollbar-thumb { background: #06b6d4; border-radius: 4px; }
+        
+        /* 玻璃拟态效果 */
+        .glass-nav {
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        /* 英雄区背景遮罩 */
+        .hero-bg {
+            background-image: linear-gradient(to right, rgba(15, 23, 42, 0.95), rgba(15, 23, 42, 0.7)), url('https://picsum.photos/seed/techcore/1920/1080');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        .service-card:hover { transform: translateY(-10px); }
+    </style>
+</head>
+<body class="bg-tech-900 text-slate-300 font-sans antialiased overflow-x-hidden">
+
+    <nav class="fixed w-full z-50 glass-nav transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex-shrink-0 flex items-center gap-3">
+                    <i class="fa-solid fa-microchip text-3xl text-tech-500"></i>
+                    <div>
+                        <h1 class="font-bold text-white text-xl tracking-wider">常州谷音 CZ GUYIN</h1>
+                    </div>
+                </div>
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="#home" class="text-white hover:text-tech-400 transition">首页</a>
+                    <a href="#services" class="text-gray-300 hover:text-tech-400 transition">核心技术</a>
+                    <a href="#solutions" class="text-gray-300 hover:text-tech-400 transition">解决方案</a>
+                    <a href="#about" class="text-gray-300 hover:text-tech-400 transition">关于我们</a>
+                    <a href="#contact" class="bg-tech-500 hover:bg-tech-400 text-white px-5 py-2 rounded-full font-medium transition shadow-[0_0_15px_rgba(6,182,212,0.5)]">
+                        联系开发
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <section id="home" class="hero-bg h-screen flex items-center relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pt-20">
+            <div class="md:w-2/3" data-aos="fade-right" data-aos-duration="1000">
+                <div class="inline-block px-4 py-1 border border-tech-500 rounded-full text-tech-400 text-sm mb-6 bg-tech-500/10">
+                    <i class="fa-solid fa-code-branch mr-2"></i> 专注底层驱动与系统架构
+                </div>
+                <h2 class="text-5xl md:text-7xl font-bold text-white leading-tight mb-6">
+                    赋能万物互联的<br><span class="text-transparent bg-clip-text bg-gradient-to-r from-tech-400 to-tech-accent">嵌入式核心</span>
+                </h2>
+                <p class="text-lg md:text-xl text-gray-400 mb-10 max-w-2xl">
+                    常州谷音网络科技有限公司致力于为工业自动化、智能家居及特种设备提供高可靠性的嵌入式软硬件解决方案。从芯片选型到云端数据上报，我们打通每一行代码的脉络。
+                </p>
+                <div class="flex gap-4">
+                    <a href="#contact" class="bg-tech-500 hover:bg-tech-400 text-white px-8 py-4 rounded font-bold text-lg transition flex items-center gap-2">
+                        开始项目咨询 <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                    <a href="#services" class="border border-gray-600 hover:border-white text-white px-8 py-4 rounded font-bold text-lg transition">
+                        了解技术栈
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <i class="fa-solid fa-computer-mouse text-white text-2xl"></i>
+        </div>
+    </section>
+
+    <div class="bg-tech-800 border-y border-gray-700 py-4 overflow-hidden">
+        <div class="flex space-x-12 animate-pulse text-gray-400 font-mono text-sm justify-center items-center">
+            <span>ARM CORTEX-M</span>
+            <span>::</span>
+            <span>RTOS INTEGRATION</span>
+            <span>::</span>
+            <span>PCB LAYOUT</span>
+            <span>::</span>
+            <span>LINUX KERNEL</span>
+            <span>::</span>
+            <span>FPGA DESIGN</span>
+            <span>::</span>
+            <span>IOT PROTOCOLS</span>
+            <span>::</span>
+            <span>MODBUS/CAN</span>
+            <span>::</span>
+            <span>EDGE COMPUTING</span>
+        </div>
+    </div>
+
+    <section id="about" class="py-20 bg-tech-900">
+        <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+            <div class="relative" data-aos="fade-right">
+                <img src="https://picsum.photos/seed/electronics/600/400" alt="Laboratory" class="rounded-lg shadow-2xl z-10 relative border border-gray-700">
+                <div class="absolute -bottom-6 -right-6 w-48 h-48 bg-tech-800 p-6 rounded-lg border border-tech-500/30 shadow-xl hidden md:block">
+                    <div class="text-tech-500 text-4xl font-bold mb-2">99.9%</div>
+                    <div class="text-gray-400 text-sm">系统运行稳定性<br>交付标准</div>
+                </div>
+            </div>
+            <div data-aos="fade-left">
+                <h3 class="text-tech-500 font-bold uppercase tracking-widest mb-2">Who We Are</h3>
+                <h2 class="text-3xl md:text-4xl font-bold text-white mb-6">扎根中国，服务全球<br>做最硬核的技术伙伴</h2>
+                    <p class="text-gray-400 mb-6 leading-relaxed">
+                        常州谷音网络科技有限公司不仅仅是一家软件公司，我们是硬件的灵魂赋予者。坐落于中国，我们拥有一支对底层二进制充满激情的工程师团队。
+                    </p>
+                <ul class="space-y-3 mb-8">
+                    <li class="flex items-center text-gray-300"><i class="fa-solid fa-check text-tech-500 mr-3"></i> 工业级 PCB 设计与仿真</li>
+                    <li class="flex items-center text-gray-300"><i class="fa-solid fa-check text-tech-500 mr-3"></i> 实时操作系统 (RTOS) 深度定制</li>
+                    <li class="flex items-center text-gray-300"><i class="fa-solid fa-check text-tech-500 mr-3"></i> 传感器驱动与信号处理算法</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="py-20 bg-tech-800 relative">
+        <div class="absolute top-0 right-0 w-1/3 h-full bg-gradient-to-l from-tech-900/50 to-transparent pointer-events-none"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 relative z-10">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-3xl font-bold text-white mb-4">技术能力矩阵</h2>
+                <p class="text-gray-400">涵盖从感知层到应用层的全栈式开发服务</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                <div class="bg-tech-900 p-8 rounded-xl border border-gray-700 service-card transition-all duration-300 hover:border-tech-500 group" data-aos="fade-up" data-aos-delay="0">
+                    <div class="w-14 h-14 bg-tech-800 rounded-lg flex items-center justify-center mb-6 group-hover:bg-tech-500 transition-colors">
+                        <i class="fa-solid fa-memory text-2xl text-tech-500 group-hover:text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">嵌入式固件开发</h3>
+                    <p class="text-gray-400 text-sm">基于 STM32, ESP32, NXP 等主流芯片的裸机及 RTOS 软件开发，代码精简高效。</p>
+                </div>
+                <div class="bg-tech-900 p-8 rounded-xl border border-gray-700 service-card transition-all duration-300 hover:border-tech-500 group" data-aos="fade-up" data-aos-delay="100">
+                    <div class="w-14 h-14 bg-tech-800 rounded-lg flex items-center justify-center mb-6 group-hover:bg-tech-500 transition-colors">
+                        <i class="fa-solid fa-layer-group text-2xl text-tech-500 group-hover:text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">PCB 电路设计</h3>
+                    <p class="text-gray-400 text-sm">从原理图绘制到多层板 Layout，专注于信号完整性、EMC/EMI 电磁兼容设计。</p>
+                </div>
+                <div class="bg-tech-900 p-8 rounded-xl border border-gray-700 service-card transition-all duration-300 hover:border-tech-500 group" data-aos="fade-up" data-aos-delay="200">
+                    <div class="w-14 h-14 bg-tech-800 rounded-lg flex items-center justify-center mb-6 group-hover:bg-tech-500 transition-colors">
+                        <i class="fa-solid fa-wifi text-2xl text-tech-500 group-hover:text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">物联网通信</h3>
+                    <p class="text-gray-400 text-sm">集成 LoRa, NB-IoT, 4G/5G, Bluetooth Mesh 通信协议，实现设备远程监控。</p>
+                </div>
+                <div class="bg-tech-900 p-8 rounded-xl border border-gray-700 service-card transition-all duration-300 hover:border-tech-500 group" data-aos="fade-up" data-aos-delay="300">
+                    <div class="w-14 h-14 bg-tech-800 rounded-lg flex items-center justify-center mb-6 group-hover:bg-tech-500 transition-colors">
+                        <i class="fa-solid fa-robot text-2xl text-tech-500 group-hover:text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">边缘计算与AI</h3>
+                    <p class="text-gray-400 text-sm">在嵌入式端部署轻量级神经网络，实现本地图像识别与数据预处理。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 bg-tech-900">
+        <div class="max-w-7xl mx-auto px-4 flex flex-col md:flex-row items-center gap-12">
+            <div class="md:w-1/2 relative group" data-aos="zoom-in-right">
+                <div class="absolute inset-0 bg-tech-500 rounded-lg transform translate-x-3 translate-y-3 group-hover:translate-x-2 group-hover:translate-y-2 transition"></div>
+                <img src="https://picsum.photos/seed/drone/800/600" alt="Drone Control" class="relative rounded-lg shadow-2xl z-10 w-full grayscale group-hover:grayscale-0 transition duration-500">
+            </div>
+            <div class="md:w-1/2" data-aos="fade-left">
+                <h4 class="text-tech-500 font-bold mb-2">案例展示 Case Study</h4>
+                <h3 class="text-3xl font-bold text-white mb-4">农业无人机飞控系统</h3>
+                <p class="text-gray-400 mb-6">
+                    针对中国农业需求，我们定制开发了高精度喷洒无人机飞控板。集成了 RTK 差分定位与毫米波雷达定高模块。
+                </p>
+                <div class="grid grid-cols-2 gap-4 mb-8">
+                    <div class="border-l-2 border-tech-500 pl-4">
+                        <div class="text-2xl font-bold text-white">20ms</div>
+                        <div class="text-xs text-gray-500">超低延迟响应</div>
+                    </div>
+                    <div class="border-l-2 border-tech-500 pl-4">
+                        <div class="text-2xl font-bold text-white">IP67</div>
+                        <div class="text-xs text-gray-500">工业防护等级</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 bg-tech-800">
+        <div class="max-w-7xl mx-auto px-4 flex flex-col md:flex-row-reverse items-center gap-12">
+            <div class="md:w-1/2" data-aos="zoom-in-left">
+                <img src="https://picsum.photos/seed/server/800/600" alt="Server Data" class="rounded-lg shadow-2xl w-full border border-gray-600">
+            </div>
+            <div class="md:w-1/2" data-aos="fade-right">
+                <h4 class="text-tech-500 font-bold mb-2">解决方案 Solutions</h4>
+                <h3 class="text-3xl font-bold text-white mb-4">工厂能源管理网关</h3>
+                <p class="text-gray-400 mb-6">
+                    基于 Linux 嵌入式网关，采集工厂 PLC 及仪表数据。支持断点续传、边缘数据清洗，并通过 MQTT 协议安全上云。
+                </p>
+                <ul class="space-y-2">
+                    <li class="flex items-center text-gray-300 text-sm"><span class="w-2 h-2 bg-tech-500 rounded-full mr-2"></span> 支持 Modbus RTU/TCP 双向转换</li>
+                    <li class="flex items-center text-gray-300 text-sm"><span class="w-2 h-2 bg-tech-500 rounded-full mr-2"></span> 内置 SQLite 数据库，本地存储 30 天</li>
+                    <li class="flex items-center text-gray-300 text-sm"><span class="w-2 h-2 bg-tech-500 rounded-full mr-2"></span> 远程 OTA 升级支持</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 bg-tech-900">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-3xl font-bold text-white">研发流程</h2>
+                <p class="text-gray-400">严谨的工程化管理，确保交付质量</p>
+            </div>
+            <div class="flex flex-col md:flex-row justify-between items-center relative">
+                <div class="hidden md:block absolute top-1/2 left-0 w-full h-0.5 bg-gray-700 -z-0"></div>
+                
+                <div class="w-full md:w-1/5 bg-tech-900 z-10 p-4 text-center group" data-aos="flip-up" data-aos-delay="0">
+                    <div class="w-16 h-16 mx-auto bg-gray-800 border-2 border-tech-500 rounded-full flex items-center justify-center text-xl text-white font-bold mb-4 group-hover:bg-tech-500 transition">01</div>
+                    <h4 class="text-white font-bold">需求分析</h4>
+                    <p class="text-xs text-gray-500 mt-2">明确功能边界与性能指标</p>
+                </div>
+                 <div class="w-full md:w-1/5 bg-tech-900 z-10 p-4 text-center group" data-aos="flip-up" data-aos-delay="100">
+                    <div class="w-16 h-16 mx-auto bg-gray-800 border-2 border-tech-500 rounded-full flex items-center justify-center text-xl text-white font-bold mb-4 group-hover:bg-tech-500 transition">02</div>
+                    <h4 class="text-white font-bold">方案设计</h4>
+                    <p class="text-xs text-gray-500 mt-2">元器件选型与架构确认</p>
+                </div>
+                 <div class="w-full md:w-1/5 bg-tech-900 z-10 p-4 text-center group" data-aos="flip-up" data-aos-delay="200">
+                    <div class="w-16 h-16 mx-auto bg-gray-800 border-2 border-tech-500 rounded-full flex items-center justify-center text-xl text-white font-bold mb-4 group-hover:bg-tech-500 transition">03</div>
+                    <h4 class="text-white font-bold">开发调试</h4>
+                    <p class="text-xs text-gray-500 mt-2">PCB打样与固件编写</p>
+                </div>
+                 <div class="w-full md:w-1/5 bg-tech-900 z-10 p-4 text-center group" data-aos="flip-up" data-aos-delay="300">
+                    <div class="w-16 h-16 mx-auto bg-gray-800 border-2 border-tech-500 rounded-full flex items-center justify-center text-xl text-white font-bold mb-4 group-hover:bg-tech-500 transition">04</div>
+                    <h4 class="text-white font-bold">压力测试</h4>
+                    <p class="text-xs text-gray-500 mt-2">高低温与老化测试</p>
+                </div>
+                 <div class="w-full md:w-1/5 bg-tech-900 z-10 p-4 text-center group" data-aos="flip-up" data-aos-delay="400">
+                    <div class="w-16 h-16 mx-auto bg-gray-800 border-2 border-tech-500 rounded-full flex items-center justify-center text-xl text-white font-bold mb-4 group-hover:bg-tech-500 transition">05</div>
+                    <h4 class="text-white font-bold">交付维护</h4>
+                    <p class="text-xs text-gray-500 mt-2">文档移交与技术支持</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-16 bg-gradient-to-r from-tech-800 to-tech-900 border-y border-gray-700">
+        <div class="max-w-7xl mx-auto px-4 grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+            <div data-aos="fade-up">
+                <div class="text-4xl font-bold text-tech-400 mb-2">50+</div>
+                <div class="text-gray-400 text-sm uppercase tracking-wider">成功案例</div>
+            </div>
+            <div data-aos="fade-up" data-aos-delay="100">
+                <div class="text-4xl font-bold text-tech-400 mb-2">10W+</div>
+                <div class="text-gray-400 text-sm uppercase tracking-wider">设备在线</div>
+            </div>
+            <div data-aos="fade-up" data-aos-delay="200">
+                <div class="text-4xl font-bold text-tech-400 mb-2">3+</div>
+                <div class="text-gray-400 text-sm uppercase tracking-wider">核心专利</div>
+            </div>
+            <div data-aos="fade-up" data-aos-delay="300">
+                <div class="text-4xl font-bold text-tech-400 mb-2">24h</div>
+                <div class="text-gray-400 text-sm uppercase tracking-wider">技术响应</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 bg-tech-900">
+        <div class="max-w-7xl mx-auto px-4">
+            <h2 class="text-3xl font-bold text-white text-center mb-12">合作优势</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-gray-800/50 p-6 rounded border border-gray-700 hover:border-tech-500 transition" data-aos="fade-up">
+                    <i class="fa-solid fa-shield-halved text-4xl text-tech-500 mb-4"></i>
+                    <h3 class="text-xl text-white font-bold mb-2">知识产权保护</h3>
+                    <p class="text-gray-400 text-sm">我们在合同中严格约定代码所有权与保密条款，确保您的核心技术不外泄。</p>
+                </div>
+                <div class="bg-gray-800/50 p-6 rounded border border-gray-700 hover:border-tech-500 transition" data-aos="fade-up" data-aos-delay="100">
+                    <i class="fa-solid fa-gauge-high text-4xl text-tech-500 mb-4"></i>
+                    <h3 class="text-xl text-white font-bold mb-2">极致性能优化</h3>
+                    <p class="text-gray-400 text-sm">不做冗余开发，针对特定芯片架构进行汇编级优化，榨干硬件性能。</p>
+                </div>
+                <div class="bg-gray-800/50 p-6 rounded border border-gray-700 hover:border-tech-500 transition" data-aos="fade-up" data-aos-delay="200">
+                    <i class="fa-solid fa-handshake text-4xl text-tech-500 mb-4"></i>
+                    <h3 class="text-xl text-white font-bold mb-2">全生命周期支持</h3>
+                    <p class="text-gray-400 text-sm">不仅是开发，我们还提供后续的产线烧录工具定制及BOM成本优化建议。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 bg-tech-800">
+        <div class="max-w-4xl mx-auto px-4 text-center">
+            <i class="fa-solid fa-quote-left text-4xl text-gray-600 mb-6"></i>
+            <h2 class="text-2xl md:text-3xl font-light text-white italic mb-8" data-aos="fade-in">
+                "常州谷音网络科技有限公司团队在解决我们工业网关的 EMI 干扰问题上展现了极高的专业度。他们重构的驱动程序让系统稳定性提升了一个台阶。"
+            </h2>
+            <div class="flex items-center justify-center gap-4">
+                <img src="https://picsum.photos/seed/face1/100/100" class="w-12 h-12 rounded-full border-2 border-tech-500">
+                <div class="text-left">
+                    <div class="text-white font-bold">李总工程师</div>
+                    <div class="text-tech-500 text-xs">某智能制造企业 CTO</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 bg-tech-900">
+        <div class="max-w-3xl mx-auto px-4">
+            <h2 class="text-3xl font-bold text-white text-center mb-12">常见问题</h2>
+            <div class="space-y-4">
+                <div class="border border-gray-700 rounded-lg overflow-hidden" data-aos="fade-up">
+                    <div class="bg-tech-800 p-4 cursor-pointer flex justify-between items-center">
+                        <span class="text-white font-medium">你们接个人的嵌入式外包项目吗？</span>
+                        <i class="fa-solid fa-chevron-down text-tech-500"></i>
+                    </div>
+                    <div class="p-4 bg-tech-900 text-gray-400 text-sm">
+                        我们主要面向企业客户，但也接受具有明确需求书和预算的个人创新项目或初创团队原型开发。
+                    </div>
+                </div>
+                <div class="border border-gray-700 rounded-lg overflow-hidden" data-aos="fade-up" data-aos-delay="100">
+                    <div class="bg-tech-800 p-4 cursor-pointer flex justify-between items-center">
+                        <span class="text-white font-medium">开发周期一般需要多久？</span>
+                        <i class="fa-solid fa-chevron-down text-tech-500"></i>
+                    </div>
+                    <div class="p-4 bg-tech-900 text-gray-400 text-sm">
+                        简单的控制板约为 2-3 周，复杂的带系统（Linux/Android）或涉及云端对接的项目通常需要 1-3 个月。具体取决于需求复杂度。
+                    </div>
+                </div>
+                 <div class="border border-gray-700 rounded-lg overflow-hidden" data-aos="fade-up" data-aos-delay="200">
+                    <div class="bg-tech-800 p-4 cursor-pointer flex justify-between items-center">
+                        <span class="text-white font-medium">能提供发票吗？</span>
+                        <i class="fa-solid fa-chevron-down text-tech-500"></i>
+                    </div>
+                    <div class="p-4 bg-tech-900 text-gray-400 text-sm">
+                        当然。我们可以开具正规的技术服务或软件开发增值税发票。
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-16 bg-tech-500 relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-64 h-64 bg-white opacity-10 rounded-full transform translate-x-1/2 -translate-y-1/2"></div>
+        <div class="max-w-7xl mx-auto px-4 text-center relative z-10">
+            <h2 class="text-3xl md:text-4xl font-bold text-white mb-6">准备好升级您的硬件系统了吗？</h2>
+            <p class="text-tech-900 font-medium text-lg mb-8 max-w-2xl mx-auto">
+                不要让糟糕的固件限制了优秀的硬件性能。联系我们，获取免费的技术评估方案。
+            </p>
+            <a href="mailto:dev@czguyin.casa" class="inline-block bg-tech-900 text-white px-8 py-4 rounded font-bold hover:bg-gray-800 transition shadow-lg">
+                发送需求邮件
+            </a>
+        </div>
+    </section>
+
+    <section class="py-20 bg-tech-900">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex justify-between items-end mb-10">
+                <h2 class="text-3xl font-bold text-white">公司动态</h2>
+                <a href="#" class="text-tech-500 text-sm hover:underline">查看更多 ></a>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-tech-800 rounded-lg overflow-hidden group" data-aos="fade-up">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://picsum.photos/seed/code/600/400" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                    </div>
+                    <div class="p-6">
+                        <div class="text-tech-500 text-xs mb-2">2023-10-15</div>
+                        <h3 class="text-white font-bold mb-2 group-hover:text-tech-400 transition">成功交付中国某智慧工厂项目</h3>
+                        <p class="text-gray-400 text-sm line-clamp-2">本项目涉及300+传感器节点的数据采集与可视化大屏展示...</p>
+                    </div>
+                </div>
+                 <div class="bg-tech-800 rounded-lg overflow-hidden group" data-aos="fade-up" data-aos-delay="100">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://picsum.photos/seed/chip/600/400" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                    </div>
+                    <div class="p-6">
+                        <div class="text-tech-500 text-xs mb-2">2023-09-01</div>
+                        <h3 class="text-white font-bold mb-2 group-hover:text-tech-400 transition">研发部攻克低功耗蓝牙组网难题</h3>
+                        <p class="text-gray-400 text-sm line-clamp-2">新方案将设备待机功耗降低了40%，延长了电池寿命...</p>
+                    </div>
+                </div>
+                 <div class="bg-tech-800 rounded-lg overflow-hidden group" data-aos="fade-up" data-aos-delay="200">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://picsum.photos/seed/meeting/600/400" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                    </div>
+                    <div class="p-6">
+                        <div class="text-tech-500 text-xs mb-2">2023-08-20</div>
+                        <h3 class="text-white font-bold mb-2 group-hover:text-tech-400 transition">欢迎嵌入式Linux专家加入团队</h3>
+                        <p class="text-gray-400 text-sm line-clamp-2">为了更好地服务高端客户，我们引入了资深驱动工程师...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="py-20 bg-tech-800">
+        <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 lg:grid-cols-2 gap-12">
+            <div data-aos="fade-right">
+                <h2 class="text-3xl font-bold text-white mb-6">联系我们</h2>
+                <p class="text-gray-400 mb-8">无论是技术探讨还是业务合作，我们都期待您的来信。</p>
+                
+                <div class="space-y-6">
+                        <div class="flex items-start">
+                            <div class="w-10 h-10 rounded-lg bg-tech-900/50 flex items-center justify-center text-tech-400 mr-4 border border-tech-500/20">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-white font-medium mb-1">公司地址</h4>
+                                <p class="text-gray-400 text-sm">江苏省常州市金坛区华城路1668号5号楼</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="w-10 h-10 rounded-lg bg-tech-900/50 flex items-center justify-center text-tech-400 mr-4 border border-tech-500/20">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-white font-medium mb-1">电子邮箱</h4>
+                                <p class="text-gray-400 text-sm">dev@czguyin.casa</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="w-10 h-10 rounded-lg bg-tech-900/50 flex items-center justify-center text-tech-400 mr-4 border border-tech-500/20">
+                                <i class="fas fa-phone-alt"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-white font-medium mb-1">联系电话</h4>
+                                <p class="text-gray-400 text-sm">13165535906</p>
+                            </div>
+                        </div>
+                </div>
+
+                <div class="mt-8 h-64 bg-gray-700 rounded-lg relative overflow-hidden group">
+                    <img src="https://picsum.photos/seed/map/600/300" class="w-full h-full object-cover opacity-50 group-hover:opacity-75 transition">
+                    <div class="absolute inset-0 flex items-center justify-center">
+                        <div class="bg-tech-500 text-white px-4 py-2 rounded shadow-lg animate-bounce">
+                            <i class="fa-solid fa-map-pin mr-2"></i> 中国
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-tech-900 p-8 rounded-lg border border-gray-700" data-aos="fade-left">
+                <h3 class="text-xl font-bold text-white mb-6">在线留言</h3>
+                <form onsubmit="event.preventDefault(); alert('感谢您的留言，我们会尽快联系您！');">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                        <div>
+                            <label class="block text-gray-400 text-sm mb-2">姓名</label>
+                            <input type="text" class="w-full bg-tech-800 border border-gray-700 rounded p-3 text-white focus:border-tech-500 focus:outline-none transition" placeholder="您的称呼">
+                        </div>
+                        <div>
+                            <label class="block text-gray-400 text-sm mb-2">电话</label>
+                            <input type="text" class="w-full bg-tech-800 border border-gray-700 rounded p-3 text-white focus:border-tech-500 focus:outline-none transition" placeholder="联系方式">
+                        </div>
+                    </div>
+                    <div class="mb-6">
+                        <label class="block text-gray-400 text-sm mb-2">邮箱</label>
+                        <input type="email" class="w-full bg-tech-800 border border-gray-700 rounded p-3 text-white focus:border-tech-500 focus:outline-none transition" placeholder="example@email.com">
+                    </div>
+                    <div class="mb-6">
+                        <label class="block text-gray-400 text-sm mb-2">需求描述</label>
+                        <textarea class="w-full bg-tech-800 border border-gray-700 rounded p-3 text-white focus:border-tech-500 focus:outline-none transition h-32" placeholder="请简单描述您的项目需求..."></textarea>
+                    </div>
+                    <button type="submit" class="w-full bg-tech-500 hover:bg-tech-400 text-white font-bold py-4 rounded transition">
+                        提交信息
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-black text-gray-500 py-12 border-t border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+            <div class="col-span-1 md:col-span-2">
+                <h2 class="text-white text-xl font-bold mb-4">常州谷音网络科技有限公司</h2>
+                <p class="text-sm leading-relaxed mb-4 max-w-sm">
+                    专注于嵌入式软硬件开发，为传统工业注入数字化灵魂。我们用心写好每一行代码，做好每一块电路板。
+                </p>
+                <div class="flex space-x-4">
+                    <a href="#" class="text-gray-400 hover:text-white"><i class="fa-brands fa-weixin text-xl"></i></a>
+                    <a href="#" class="text-gray-400 hover:text-white"><i class="fa-brands fa-github text-xl"></i></a>
+                    <a href="#" class="text-gray-400 hover:text-white"><i class="fa-brands fa-linkedin text-xl"></i></a>
+                </div>
+            </div>
+            
+            <div>
+                <h3 class="text-white font-bold mb-4">快速链接</h3>
+                <ul class="space-y-2 text-sm">
+                    <li><a href="#home" class="hover:text-tech-500 transition">首页</a></li>
+                    <li><a href="#services" class="hover:text-tech-500 transition">核心服务</a></li>
+                    <li><a href="#solutions" class="hover:text-tech-500 transition">解决方案</a></li>
+                    <li><a href="#about" class="hover:text-tech-500 transition">关于我们</a></li>
+                </ul>
+            </div>
+            
+            <div>
+                <h3 class="text-white font-bold mb-4">服务范围</h3>
+                <ul class="space-y-2 text-sm">
+                    <li>嵌入式软件开发</li>
+                    <li>智能硬件定制</li>
+                    <li>物联网网关</li>
+                    <li>工业控制系统</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="max-w-7xl mx-auto px-4 pt-8 border-t border-gray-800 text-center text-xs">
+            <p>&copy; 2023 常州谷音网络科技有限公司 All rights reserved.</p>
+            <p class="mt-2 text-gray-600">本网站由 常州谷音 CZ GUYIN 技术团队设计开发</p>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // 初始化动画
+        AOS.init({
+            once: true, // 动画只执行一次
+            offset: 100, // 触发偏移量
+            duration: 800, // 动画持续时间
+            easing: 'ease-out-cubic',
+        });
+    </script>
+</body>
+</html>
